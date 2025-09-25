@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca JC - Gastronomía</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #ffffff;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e8e9ea;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e50;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #7f8c8d;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: #2c3e50;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 0 4rem 0;
+            background: #ffffff;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: 300;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            color: #7f8c8d;
+            font-weight: 400;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            background: #f8f9fa;
+            border: 2px solid #e8e9ea;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            border-color: #2c3e50;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: #2c3e50;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: #95a5a6;
+        }
+
+        .search-btn {
+            background: #2c3e50;
+            border: none;
+            padding: 1rem 2rem;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .search-btn:hover {
+            background: #34495e;
+        }
+
+        /* Main Content */
+        main {
+            padding: 4rem 0;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e8e9ea;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.08);
+            border-color: #bdc3c7;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            opacity: 0.8;
+        }
+
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Featured Books */
+        .featured-section {
+            margin: 5rem 0;
+            background: #f8f9fa;
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: -1px;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: #ffffff;
+            border: 1px solid #e8e9ea;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 62, 80, 0.06);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #7f8c8d;
+        }
+
+        .book-card h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .book-card p {
+            color: #95a5a6;
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 3rem 0 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #ecf0f1;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .footer-section a {
+            color: #95a5a6;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: #ecf0f1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-btn {
+                border-radius: 0 0 6px 6px;
+            }
+
+            .hero {
+                padding: 4rem 0 3rem 0;
+            }
+        }
+
+        /* Subtle animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card, .book-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Biblioteca JC</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#recetas">Recetas</a></li>
+                <li><a href="#chefs">Chefs</a></li>
+                <li><a href="#eventos">Eventos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Biblioteca JC</h1>
+            <p>Una colección curada de conocimiento gastronómico, recetas auténticas y técnicas culinarias</p>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar recetas, técnicas, ingredientes..." id="searchInput">
+                    <button class="search-btn" onclick="buscar()">Buscar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="content-grid">
+            <div class="card" onclick="animateCard(this)">
+                <span class="card-icon">📚</span>
+                <h3>Libros de Cocina</h3>
+                <p>Colección selecta de textos fundamentales sobre gastronomía, desde técnicas básicas hasta alta cocina internacional.</p>
+            </div>
+            
+            <div class="card" onclick="animateCard(this)">
+                <span class="card-icon">👨‍🍳</span>
+                <h3>Biografías de Chefs</h3>
+                <p>Las historias y filosofías de los maestros culinarios que han definido la gastronomía contemporánea.</p>
+            </div>
+            
+            <div class="card" onclick="animateCard(this)">
+                <span class="card-icon">🌍</span>
+                <h3>Cocinas Regionales</h3>
+                <p>Exploración profunda de tradiciones culinarias auténticas de diferentes culturas y regiones del mundo.</p>
+            </div>
+            
+            <div class="card" onclick="animateCard(this)">
+                <span class="card-icon">🔬</span>
+                <h3>Ciencia Culinaria</h3>
+                <p>Fundamentos científicos de la cocina moderna y técnicas de gastronomía molecular.</p>
+            </div>
+            
+            <div class="card" onclick="animateCard(this)">
+                <span class="card-icon">🥗</span>
+                <h3>Nutrición y Salud</h3>
+                <p>Recursos especializados en alimentación saludable, dietas terapéuticas y nutrición funcional.</p>
+            </div>
+            
+            <div class="card" onclick="animateCard(this)">
+                <span class="card-icon">🍷</span>
+                <h3>Enología y Maridajes</h3>
+                <p>Guías especializadas en vinos, cervezas artesanales y el arte del maridaje gastronómico.</p>
+            </div>
+        </section>
+    </main>
+
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title">Selección Destacada</h2>
+            <div class="books-grid">
+                <div class="book-card">
+                    <div class="book-cover">📖</div>
+                    <h4>Técnicas Fundamentales</h4>
+                    <p>Julia Child</p>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-cover">🧪</div>
+                    <h4>Gastronomía Molecular</h4>
+                    <p>Ferran Adrià</p>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-cover">🌶️</div>
+                    <h4>Cocina Mexicana Auténtica</h4>
+                    <p>Diana Kennedy</p>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-cover">🍰</div>
+                    <h4>Pastelería Francesa</h4>
+                    <p>Pierre Hermé</p>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-cover">🫒</div>
+                    <h4>Mediterráneo</h4>
+                    <p>Yotam Ottolenghi</p>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-cover">🍣</div>
+                    <h4>Arte del Sushi</h4>
+                    <p>Jiro Ono</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Servicios</h4>
+                    <a href="#">Consulta especializada</a>
+                    <a href="#">Préstamo de libros</a>
+                    <a href="#">Asesoría culinaria</a>
+                    <a href="#">Talleres gastronómicos</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <a href="#">Base de datos</a>
+                    <a href="#">Archivo digital</a>
+                    <a href="#">Blog especializado</a>
+                    <a href="#">Newsletter mensual</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <a href="#">jc@bibliotecajc.com</a>
+                    <a href="#">+52 443 123 4567</a>
+                    <a href="#">Morelia, Michoacán</a>
+                    <a href="#">Lun-Vie: 9:00-18:00</a>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #34495e; padding-top: 1.5rem; text-align: center;">
+                <p style="color: #95a5a6; font-size: 0.9rem;">&copy; 2025 Biblioteca JC. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Función de búsqueda
+        function buscar() {
+            const searchTerm = document.getElementById('searchInput').value;
+            if (searchTerm.trim()) {
+                alert(`Buscando: "${searchTerm}"\nFuncionalidad en desarrollo`);
+            } else {
+                alert('Por favor, ingresa un término de búsqueda');
+            }
+        }
+
+        // Permitir búsqueda con Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                buscar();
+            }
+        });
+
+        // Animación sutil para las tarjetas
+        function animateCard(card) {
+            card.style.transform = 'translateY(-2px) scale(0.98)';
+            setTimeout(() => {
+                card.style.transform = 'translateY(-4px) scale(1)';
+            }, 150);
+        }
+
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animación de entrada progresiva
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animaciones sutiles
+        document.querySelectorAll('.card, .book-card').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
